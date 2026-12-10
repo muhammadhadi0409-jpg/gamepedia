@@ -25,3 +25,5 @@ Push ke branch `main` akan menjalankan workflow GitHub Actions dan menerbitkan s
 - Responsive layout with a mobile navigation drawer and touch-friendly dialogs
 
 The sample catalog and community metrics are demo data. Authentication and community features are browser-only prototypes, not a production backend.
+
+Game artwork is loaded from Steam store assets, Riot's official media CDN, and Minecraft Wiki.

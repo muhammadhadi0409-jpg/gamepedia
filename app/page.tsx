@@ -17,7 +17,6 @@ type Game = {
   raised: string;
   budget: string;
   image: string;
-  imageQuery: string;
   colors: string;
   description: string;
 };
@@ -54,8 +53,7 @@ const games: Game[] = [
     sales: "3.2m",
     raised: "$0.6m",
     budget: "$2.1m",
-    image: "photo-1511512578047-dfb367046420",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/7983574d464e6559ac7e24275727f73a8bcca1f3/header.jpg?t=1776125736",
     colors: "#682f55",
     description:
       "Jelajahi kerajaan baru yang luas dan penuh misteri sebagai Hornet, sang putri pelindung Hallownest.",
@@ -73,8 +71,7 @@ const games: Game[] = [
     sales: "25m",
     raised: "$1.2m",
     budget: "$200m",
-    image: "photo-1518709268805-4e9042af9f23",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
     colors: "#4e4934",
     description:
       "Bangkitlah, Tarnished. Jelajahi Lands Between dan temukan takdirmu di dunia fantasi penuh rahasia.",
@@ -92,8 +89,7 @@ const games: Game[] = [
     sales: "41m",
     raised: "$0.0m",
     budget: "$0.1m",
-    image: "photo-1470770841072-f978cf4d019e",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
     colors: "#557a54",
     description:
       "Tinggalkan hidup kota dan mulai kembali di lembah yang penuh peluang, sahabat, dan petualangan.",
@@ -111,8 +107,7 @@ const games: Game[] = [
     sales: "—",
     raised: "$0.0m",
     budget: "$238m",
-    image: "photo-1542751371-adc38448a05e",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9167b57d3c081d04e75abe28387d87a27bb83953-3440x1020.jpg?accountingTag=VAL&w=1200",
     colors: "#843649",
     description:
       "Akurasi bertemu kemampuan unik. Bekerja sama dalam pertarungan taktis 5 lawan 5.",
@@ -130,8 +125,7 @@ const games: Game[] = [
     sales: "2.0m",
     raised: "$1.5m",
     budget: "$8.0m",
-    image: "photo-1518709268805-4e9042af9f23",
-    imageQuery: "auto=format&fit=crop&w=760&q=80&sat=-35",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg?t=1779901265",
     colors: "#643657",
     description:
       "Berjuang melintasi dunia mitologi Yunani dalam sekuel penuh aksi dari Supergiant Games.",
@@ -149,8 +143,7 @@ const games: Game[] = [
     sales: "300m",
     raised: "$0.0m",
     budget: "$1.5m",
-    image: "photo-1446776811953-b23d57bd21aa",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://minecraft.wiki/images/thumb/MC_key_art_2024.jpg/1200px-MC_key_art_2024.jpg?d8807",
     colors: "#55734c",
     description:
       "Bangun apa pun yang bisa kamu bayangkan dalam dunia blok yang hanya dibatasi kreativitasmu.",
@@ -168,8 +161,7 @@ const games: Game[] = [
     sales: "15m",
     raised: "$0.0m",
     budget: "$100m",
-    image: "photo-1519681393784-d120267933ba",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1777363040",
     colors: "#715241",
     description:
       "Kumpulkan party-mu dan tentukan nasib Forgotten Realms dalam RPG sinematik yang epik.",
@@ -187,8 +179,7 @@ const games: Game[] = [
     sales: "1.0m",
     raised: "$0.1m",
     budget: "$0.3m",
-    image: "photo-1464822759023-fed622ff2c3b",
-    imageQuery: "auto=format&fit=crop&w=760&q=80",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525",
     colors: "#536c93",
     description:
       "Bantu Madeline mendaki gunung Celeste sambil menghadapi tantangan dan keraguan diri.",
@@ -456,7 +447,7 @@ export default function Home() {
           </section>
 
           <section className="feature-banner" aria-label="Game pilihan">
-            <img className="feature-image" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1500&q=85" alt="" />
+            <img className="feature-image" src={games[0].image} alt="Artwork resmi Hollow Knight: Silksong" />
             <div className="feature-overlay" />
             <div className="feature-content">
               <div className="feature-tag"><span /> GAME OF THE WEEK</div>
@@ -492,7 +483,7 @@ export default function Home() {
               {visibleGames.length ? visibleGames.map((game) => (
                 <article className="game-card" key={game.id} onClick={() => setModal({ type: "game", gameId: game.id })} onKeyDown={(event) => { if (event.key === "Enter") setModal({ type: "game", gameId: game.id }); }} tabIndex={0} role="button" aria-label={`Lihat detail ${game.name}`}>
                   <div className="game-art" style={{ background: game.colors }}>
-                    <img src={`https://images.unsplash.com/${game.image}?${game.imageQuery}`} alt="" loading="lazy" />
+                    <img src={game.image} alt={`Artwork ${game.name}`} loading="lazy" />
                     <span className="game-badge">{game.genre.toUpperCase()}</span>
                     <button className={`wishlist-button${wishlist.includes(game.id) ? " saved" : ""}`} onClick={(event) => { event.stopPropagation(); toggleWishlist(game.id); }} aria-label={wishlist.includes(game.id) ? "Hapus dari wishlist" : "Tambah ke wishlist"}>{wishlist.includes(game.id) ? "♥" : "♡"}</button>
                     <div className="game-logo">{game.logo}<small>{game.logoSub}</small></div>
@@ -519,7 +510,7 @@ export default function Home() {
             </article>
             <article className="community-panel" id="community">
               <div className="panel-heading"><div><div className="eyebrow">OBROLAN TERHANGAT</div><h2>Dari komunitas</h2></div><button className="icon-button panel-more" aria-label="Menu komunitas">···</button></div>
-              <div className="community-feature"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80" alt="" /><div className="community-image-shade" /><div className="community-image-copy"><span>DISKUSI MINGGU INI</span><strong>Game indie lokal<br />yang wajib dicoba?</strong></div></div>
+              <div className="community-feature"><img src={games[3].image} alt="Artwork resmi VALORANT" /><div className="community-image-shade" /><div className="community-image-copy"><span>DISKUSI MINGGU INI</span><strong>Game indie lokal<br />yang wajib dicoba?</strong></div></div>
               <div className="forum-list">{topics.slice(0, 3).map((topic, index) => <button className="forum-item" key={`${topic.title}-${index}`} onClick={() => setModal({ type: "topicDetail", topic })}><div className={`forum-avatar avatar-${index % 3}`}>{topic.initials}</div><div className="forum-copy"><strong>{topic.title}</strong><span>{topic.meta}</span></div><span className="forum-replies">↳ {topic.replies}</span></button>)}</div>
               <button className="outline-button" onClick={startTopic}>Mulai diskusi <span>＋</span></button>
             </article>
@@ -548,7 +539,7 @@ export default function Home() {
             )}
             {modal.type === "game" && selectedGame && (
               <>
-                <div className="game-modal-hero"><img src={`https://images.unsplash.com/${selectedGame.image}?${selectedGame.imageQuery}`} alt="" /><strong id="modal-title">{selectedGame.name}</strong></div>
+                <div className="game-modal-hero"><img src={selectedGame.image} alt={`Artwork ${selectedGame.name}`} /><strong id="modal-title">{selectedGame.name}</strong></div>
                 <p className="modal-description">{selectedGame.description}</p>
                 <div className="detail-grid"><Detail label="Developer" value={selectedGame.developer} /><Detail label="Pemain aktif" value={selectedGame.players} /><Detail label="Estimasi terjual" value={`${selectedGame.sales} kopi`} /><Detail label="Dana raised / budget" value={`${selectedGame.raised} / ${selectedGame.budget}`} /></div>
                 <div className="panel-heading"><h2>Ulasan komunitas</h2><span className="rating">★ <span>{selectedGame.rating}</span></span></div>
